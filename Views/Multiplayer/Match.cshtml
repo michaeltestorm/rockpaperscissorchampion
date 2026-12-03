@@ -1,0 +1,59 @@
+﻿@{
+    ViewData["Title"] = "Multiplayer Match";
+}
+
+<div class="container mt-5 text-center">
+
+    <h1 class="fw-bold">Local Multiplayer</h1>
+
+    <div class="card shadow p-4 mt-4">
+
+        <h2>@ViewBag.CurrentPlayer's Turn</h2>
+
+        @if (ViewBag.PlayerNumber == 1)
+        {
+            <p class="text-muted">
+                Choose your move, then pass the device to
+                @ViewBag.Player2.
+            </p>
+        }
+        else
+        {
+            <p class="text-muted">
+                @ViewBag.Player1 has selected their move.
+                Choose yours without looking at their selection!
+            </p>
+        }
+
+        <form asp-action="SubmitMove" method="post">
+
+            <div class="d-grid gap-3 col-md-6 mx-auto mt-4">
+
+                <button type="submit"
+                        name="move"
+                        value="Rock"
+                        class="btn btn-outline-primary btn-lg">
+                    ✊ Rock
+                </button>
+
+                <button type="submit"
+                        name="move"
+                        value="Paper"
+                        class="btn btn-outline-primary btn-lg">
+                    ✋ Paper
+                </button>
+
+                <button type="submit"
+                        name="move"
+                        value="Scissors"
+                        class="btn btn-outline-primary btn-lg">
+                    ✌️ Scissors
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>

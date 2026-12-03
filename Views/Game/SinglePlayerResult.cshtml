@@ -1,0 +1,36 @@
+﻿@{
+    ViewData["Title"] = "Game Result";
+}
+
+<div class="container text-center mt-5">
+
+    <h1 class="display-4 fw-bold">Game Results</h1>
+    <h3>Player: @ViewBag.PlayerName</h3>
+
+    <div class="card mt-4 p-4 shadow">
+
+        <h3>Your Move</h3>
+        <h2>@ViewBag.PlayerMove</h2>
+
+        <hr />
+
+        <h3>Computer's Move</h3>
+        <h2>@ViewBag.ComputerMove</h2>
+
+        <hr />
+
+        <h2 class="text-primary">@ViewBag.Result</h2>
+
+    </div>
+
+    <a href="/Game/SinglePlayer"
+       class="btn btn-success btn-lg mt-4">
+        Play Again
+    </a>
+
+    <a href="/"
+       class="btn btn-secondary btn-lg mt-4">
+        Main Menu
+    </a>
+
+</div>

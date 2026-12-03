@@ -1,0 +1,106 @@
+﻿@model List<rockpaperscissorchampion.Models.Player>
+
+@{
+    ViewData["Title"] = "Local Multiplayer";
+}
+
+<div class="container mt-5">
+
+    <h1 class="text-center fw-bold">Local Multiplayer</h1>
+
+    <p class="text-center text-muted">
+        Select two players to begin a match.
+    </p>
+
+    @if (Model.Count < 2)
+    {
+        <div class="alert alert-warning text-center">
+            You need at least two player profiles
+            to play local multiplayer.
+
+            <br />
+
+            <a asp-controller="Players"
+               asp-action="Create"
+               class="btn btn-primary mt-3">
+                Create Player
+            </a>
+        </div>
+    }
+    else
+    {
+        <form asp-controller="Multiplayer"
+              asp-action="Play"
+              method="post">
+
+            <div class="row mt-4">
+
+                <div class="col-md-6 mb-3">
+
+                    <div class="card shadow p-4">
+
+                        <h3 class="text-center">Player 1</h3>
+
+                        <label class="form-label">
+                            Select Player 1
+                        </label>
+
+                        <select name="player1Id"
+                                class="form-select"
+                                required>
+
+                            @foreach (var player in Model)
+                            {
+                                <option value="@player.Id">
+                                    @player.Name
+                                </option>
+                            }
+
+                        </select>
+
+                    </div>
+
+                </div>
+
+                <div class="col-md-6 mb-3">
+
+                    <div class="card shadow p-4">
+
+                        <h3 class="text-center">Player 2</h3>
+
+                        <label class="form-label">
+                            Select Player 2
+                        </label>
+
+                        <select name="player2Id"
+                                class="form-select"
+                                required>
+
+                            @foreach (var player in Model)
+                            {
+                                <option value="@player.Id">
+                                    @player.Name
+                                </option>
+                            }
+
+                        </select>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="text-center mt-4">
+
+                <button type="submit"
+                        class="btn btn-success btn-lg">
+                    Ready to Rumble
+                </button>
+
+            </div>
+
+        </form>
+    }
+
+</div>

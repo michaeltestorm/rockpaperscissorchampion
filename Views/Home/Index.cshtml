@@ -1,0 +1,33 @@
+﻿@{
+    ViewData["Title"] = "Home";
+}
+
+<div class="container text-center mt-5">
+    <h1 class="display-3 fw-bold">Rock Paper Scissors Champion</h1>
+
+    <p class="lead mt-3">
+        Are you ready to become the champion?
+    </p>
+
+    <div class="mt-5">
+        <a href="/Game/SinglePlayer" class="btn btn-primary btn-lg m-2">
+            Single Player
+        </a>
+
+        <a asp-controller="Multiplayer"
+           asp-action="Index"
+           class="btn btn-success btn-lg m-2">
+            Local Multiplayer
+        </a>
+    </div>
+
+    <div class="mt-4">
+        <a href="/Players" class="btn btn-outline-dark m-2">
+            Player Profiles
+        </a>
+
+        <a href="/Statistics" class="btn btn-outline-dark m-2">
+            Statistics
+        </a>
+    </div>
+</div>

@@ -1,0 +1,72 @@
+﻿@model List<rockpaperscissorchampion.Models.Player>
+
+@{
+    ViewData["Title"] = "Player Profiles";
+}
+
+<div class="container mt-5">
+
+    <h1 class="text-center">Player Profiles</h1>
+
+    <div class="text-center my-4">
+        <a asp-action="Create" class="btn btn-primary">
+            Create New Player
+        </a>
+    </div>
+
+    @if (Model.Count == 0)
+    {
+        <div class="alert alert-info text-center">
+            No players have been created yet.
+        </div>
+    }
+    else
+    {
+        <table class="table table-striped table-hover">
+            <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>Games</th>
+                    <th>Wins</th>
+                    <th>Losses</th>
+                    <th>Draws</th>
+                    <th>Win %</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                @foreach (var player in Model)
+                {
+                    <tr>
+                        <td>@player.Name</td>
+                        <td>@player.GamesPlayed</td>
+                        <td>@player.Wins</td>
+                        <td>@player.Losses</td>
+                        <td>@player.Draws</td>
+                        <td>@player.WinPercentage.ToString("F1")%</td>
+                        <td>
+                        <td>
+                            <form asp-action="SetActive" method="post">
+                                <input type="hidden" name="id" value="@player.Id" />
+
+                                <button type="submit" class="btn btn-success btn-sm">
+                                    Set Active
+                                </button>
+                            </form>
+
+                            <a asp-action="Delete"
+                               asp-route-id="@player.Id"
+                               class="btn btn-danger btn-sm">
+                                Delete
+                            </a>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    }
+
+    <a href="/" class="btn btn-secondary">Main Menu</a>
+
+</div>

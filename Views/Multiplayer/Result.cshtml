@@ -1,0 +1,40 @@
+﻿@{
+    ViewData["Title"] = "Match Result";
+}
+
+<div class="container mt-5 text-center">
+
+    <h1 class="display-4 fw-bold">Match Results</h1>
+
+    <div class="card shadow p-4 mt-4">
+
+        <h3>@ViewBag.Player1</h3>
+
+        <h2>@ViewBag.Player1Move</h2>
+
+        <hr />
+
+        <h3>@ViewBag.Player2</h3>
+
+        <h2>@ViewBag.Player2Move</h2>
+
+        <hr />
+
+        <h1 class="text-success mt-3">
+            @ViewBag.Result
+        </h1>
+
+    </div>
+
+    <a asp-action="Index"
+       class="btn btn-primary btn-lg mt-4">
+        New Match
+    </a>
+
+    <a asp-controller="Statistics"
+       asp-action="Index"
+       class="btn btn-secondary btn-lg mt-4">
+        Statistics
+    </a>
+
+</div>

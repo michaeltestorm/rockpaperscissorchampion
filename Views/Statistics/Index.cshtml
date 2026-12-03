@@ -1,0 +1,75 @@
+﻿@model rockpaperscissorchampion.Models.Player
+
+@{
+    ViewData["Title"] = "My Statistics";
+}
+
+<div class="container mt-5">
+
+    <h1 class="text-center fw-bold">🏆 My Statistics</h1>
+
+    <h3 class="text-center mt-3">
+        Player: @Model.Name
+    </h3>
+
+    <p class="text-center text-muted">
+        Your personal game performance
+    </p>
+
+    <div class="row mt-5">
+
+        <div class="col-md-6 col-lg-3 mb-3">
+            <div class="card shadow text-center p-3">
+                <h5>Games Played</h5>
+                <h2>@Model.GamesPlayed</h2>
+            </div>
+        </div>
+
+        <div class="col-md-6 col-lg-3 mb-3">
+            <div class="card shadow text-center p-3">
+                <h5>Wins</h5>
+                <h2 class="text-success">@Model.Wins</h2>
+            </div>
+        </div>
+
+        <div class="col-md-6 col-lg-3 mb-3">
+            <div class="card shadow text-center p-3">
+                <h5>Losses</h5>
+                <h2 class="text-danger">@Model.Losses</h2>
+            </div>
+        </div>
+
+        <div class="col-md-6 col-lg-3 mb-3">
+            <div class="card shadow text-center p-3">
+                <h5>Draws</h5>
+                <h2 class="text-warning">@Model.Draws</h2>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="card shadow text-center mt-4 p-4">
+
+        <h4>Win Percentage</h4>
+
+        <h1 class="text-primary display-3 fw-bold">
+            @Model.WinPercentage.ToString("F1")%
+        </h1>
+
+    </div>
+
+    <div class="text-center mt-4">
+
+        <a href="/Game/SinglePlayer"
+           class="btn btn-primary btn-lg">
+            Play Again
+        </a>
+
+        <a href="/"
+           class="btn btn-secondary btn-lg">
+            Main Menu
+        </a>
+
+    </div>
+
+</div>

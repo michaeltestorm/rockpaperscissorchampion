@@ -1,0 +1,32 @@
+﻿@{
+    ViewData["Title"] = "Single Player";
+}
+
+<div class="container text-center mt-5">
+
+    <h1 class="display-4 fw-bold">Single Player</h1>
+
+    <p class="lead">Choose your move!</p>
+
+    <form method="post" action="/Game/PlaySinglePlayer">
+
+        <button type="submit" name="playerMove"
+                value="Rock" class="btn btn-outline-primary btn-lg m-2">
+            ✊ Rock
+        </button>
+
+        <button type="submit" name="playerMove"
+                value="Paper" class="btn btn-outline-primary btn-lg m-2">
+            ✋ Paper
+        </button>
+
+        <button type="submit" name="playerMove"
+                value="Scissors" class="btn btn-outline-primary btn-lg m-2">
+            ✌️ Scissors
+        </button>
+
+    </form>
+
+    <a href="/" class="btn btn-secondary mt-4">Back to Home</a>
+
+</div>
